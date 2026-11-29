@@ -22,14 +22,13 @@ Needs Node 22 or newer.
 | A project's architecture diagram | `src/diagrams/<name>.svg` |
 | Experience and education | `src/pages/about.astro` (lists at the top) |
 | Colours and fonts | `src/styles/global.css` (tokens at the top) |
-| Resume PDF | `public/resume.pdf` (no phone number) |
 
 ## Adding a project
 
 1. Copy an existing file in `src/content/work/` and rename it. The file name becomes the URL: `my-project.mdx` → `/work/my-project`.
 2. Fill in the frontmatter. The build checks it: every project needs `metrics` (at least one) and `lessons` (what you'd do differently), so pages keep the case-study shape.
 3. Write the body with these sections: **The problem**, **How it works**, **Key decisions**.
-4. Add a diagram: put an SVG in `src/diagrams/` and place `<Diagram name="file.svg" alt="What it shows" />` in the body. The build fails if a project has no diagram.
+4. Optional: add a diagram by putting an SVG in `src/diagrams/` and placing `<Diagram name="file.svg" alt="What it shows" />` in the body.
 5. Add margin notes with `<Note>…</Note>` right after the paragraph they belong to.
 6. Set `featured: true` to show it on the home page. `order` sets the position (lower first).
 

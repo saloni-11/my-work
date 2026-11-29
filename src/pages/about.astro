@@ -5,22 +5,16 @@ import { site } from '../site';
 // Edit these lists to update the timeline.
 const experience = [
   {
-    when: 'Nov 2025 – now',
+    when: 'Aug 2025 – now',
     what: 'Analyst Developer, LIXI',
     where: 'Sydney',
-    note: 'Internship from Aug 2025, then full-time. RAG pipelines, agentic review workflows and developer tooling for Australia’s lending data standards.',
+    note: 'Internship Aug – Oct 2025, then full-time from Nov 2025. RAG pipelines, agentic review workflows and developer tooling for Australia’s lending data standards.',
   },
   {
     when: 'Sep 2024 – Jul 2025',
     what: 'IT Business Analyst Intern, BallR Hub',
     where: 'Sydney',
     note: 'Mobile app testing, bug triage in Jira, and gap analysis for an early-stage sports-tech startup.',
-  },
-  {
-    when: 'Mar 2024',
-    what: 'AI Developer (contract), Upstride',
-    where: 'Melbourne',
-    note: 'Connected a client-facing CRM site to Google Cloud Spanner ahead of planned AI work.',
   },
   {
     when: 'Feb 2021 – Jan 2024',
@@ -54,16 +48,10 @@ const education = [
         how it fails and someone can check its output.
       </p>
       <p>
-        My first ML work started as an internship at DbCom, where I was the only developer
-        figuring out where machine learning could help a trade surveillance product. I learned the
-        fundamentals alongside the job, then went on to a Master’s in data analytics at UTS.
-      </p>
-      <p>
         Today I work at LIXI, the body that maintains the data standards Australian banks, brokers
         and lenders use to exchange loan information. I build RAG pipelines, review workflows and
         tools around those standards.
       </p>
-      <p class="rights">{site.workRights}</p>
     </div>
 
     <h2>Experience</h2>
@@ -96,13 +84,6 @@ const education = [
         ))
       }
     </ol>
-
-    <h2>Get in touch</h2>
-    <p class="contact">
-      The best way to reach me is email: <a href={`mailto:${site.links.email}`}>{site.links.email}</a>.
-      I’m also on <a href={site.links.linkedin} rel="me">LinkedIn</a> and
-      <a href={site.links.github} rel="me">GitHub</a>.
-    </p>
   </section>
 </Base>
 
@@ -113,25 +94,26 @@ const education = [
   .about > * {
     max-width: var(--measure);
   }
+  /* Same type as the home page: Schibsted Grotesk for headings and text. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
   h1 {
-    font-size: clamp(2.3rem, 5vw, 3.2rem);
-    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 2.75rem);
     margin-bottom: 1.5rem;
   }
   h2 {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     margin: 3.5rem 0 1.25rem;
   }
-  .story,
-  .contact {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    line-height: 1.65;
-  }
-  .rights {
+  .story {
     font-family: var(--sans);
-    font-size: 1rem;
-    color: var(--ink-soft);
+    font-size: 1.1rem;
+    line-height: 1.7;
   }
   .timeline {
     list-style: none;

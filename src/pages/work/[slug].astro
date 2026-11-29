@@ -13,9 +13,6 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const p = project.data;
-if (!p.brief && !project.body?.includes('<Diagram')) {
-  throw new Error(`${project.id}: add an architecture <Diagram name="..." alt="..." /> to the page.`);
-}
 const { Content } = await render(project);
 ---
 
@@ -79,7 +76,7 @@ const { Content } = await render(project);
       {
         p.lessons.length > 0 && (
           <>
-            <h2>What I'd do differently</h2>
+            <h2>What I would do differently</h2>
             <ul class="lessons">
               {p.lessons.map((lesson) => <li>{lesson}</li>)}
             </ul>
@@ -115,14 +112,21 @@ const { Content } = await render(project);
     font-size: 0.9rem;
     margin-bottom: 1.5rem;
   }
+  /* Same type as the home page: Schibsted Grotesk for headings and text. */
+  .case :global(h1),
+  .case :global(h2),
+  .case :global(h3) {
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
   h1 {
-    font-size: clamp(2.3rem, 5vw, 3.4rem);
-    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 2.75rem);
     margin-bottom: 0.75rem;
   }
   .lede {
-    font-family: var(--serif);
-    font-size: 1.35rem;
+    font-family: var(--sans);
+    font-size: 1.2rem;
     line-height: 1.4;
     color: var(--ink-soft);
   }
@@ -153,17 +157,17 @@ const { Content } = await render(project);
 
   /* Long-form text inside the .mdx file */
   .prose {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    line-height: 1.65;
+    font-family: var(--sans);
+    font-size: 1.1rem;
+    line-height: 1.7;
   }
   .prose :global(h2) {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     margin: 3rem 0 1rem;
     clear: both;
   }
   .prose :global(h3) {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     margin: 2rem 0 0.6rem;
   }
   .prose :global(ul) {
@@ -212,8 +216,9 @@ const { Content } = await render(project);
   }
   .results .value {
     white-space: nowrap;
-    font-family: var(--serif);
-    font-size: 1.15rem;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 1.05rem;
   }
   .results .conditions {
     color: var(--ink-soft);
@@ -234,7 +239,7 @@ const { Content } = await render(project);
       grid-template-columns: 1fr;
     }
     .prose {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
   }
 </style>

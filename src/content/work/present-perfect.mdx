@@ -13,14 +13,14 @@ headline:
   value: People's Choice
   label: UTS Tech Festival AI Showcase 2025
 metrics:
-  - label: Recognition
-    value: People's Choice Award
-    conditions: UTS Tech Festival AI Showcase 2025
   - label: Feedback dimensions
     value: '6'
     conditions: Scored per talk from video, pose and transcript signals
 lessons:
   - Add a small set of hand-labelled clips to measure the posture and gesture detection, so improvements can be shown with numbers rather than demos.
+links:
+  - label: See an example feedback report on GitHub
+    href: https://github.com/saloni-11/present-perfect/blob/main/docs/present-perfect-example.png
 ---
 
 ## The problem
@@ -33,16 +33,14 @@ The video goes through three analyses in parallel. YOLOv8 reads facial emotion, 
 
 There's also an audio-only mode, which uses GPT-4o-mini to analyse speech quality and suggest rewrites of the transcript, and AWS Polly to read them back.
 
-<Diagram name="present-perfect.svg" alt="Architecture: a talk video is analysed in parallel for facial emotion with YOLOv8, posture and gestures with MediaPipe Pose, and a timestamped transcript with Whisper. GPT-4.1-nano turns these into a feedback report shown in a React UI. The posture module is highlighted as my part." />
-
 ## My part
 
-<Note text="Highlighted in the diagram. The other analysis modules were built by teammates.">
+My teammates built the other analysis modules. My parts were these:
 
 **Posture and pose tracking.** I built the module that uses MediaPipe Pose to measure shoulder tilt, movement across the stage, and hand gestures.
-
-</Note>
 
 **Training data for the emotion model.** I sourced and prepared the AffectNet dataset used to train the facial-emotion model.
 
 **Holding it together.** I set up the project environment and dependencies, and ran integration testing across the full pipeline.
+
+We judged the detection quality by watching demos, not by measuring it. The last section says how I'd measure it next time.

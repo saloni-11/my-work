@@ -16,7 +16,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
-  { href: '/resume', label: 'Resume' },
 ];
 ---
 
@@ -56,7 +55,14 @@ const nav = [
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class:list={['site-header', 'wrap', { 'no-name': hideName }]}>
-      {!hideName && <a class="site-name" href="/">{site.name}</a>}
+      {
+        !hideName && (
+          <a class="site-name" href="/" aria-label={`${site.name}, home page`}>
+            <span class="back" aria-hidden="true">←</span>
+            {site.name}
+          </a>
+        )
+      }
       <nav aria-label="Main">
         <ul>
           {
@@ -136,12 +142,42 @@ const nav = [
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
   }
+  /* The header runs wider than the content, so the name sits further left. */
+  .site-header {
+    max-width: 72rem;
+  }
+  /* Same family as the home page name, on a soft purple pill so it reads as "go home". */
   .site-name {
-    font-family: var(--serif);
-    font-size: 1.2rem;
-    font-weight: 500;
+    --name-bg: #ebe4f7;
+    --name-bg-hover: #ddd2f0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--name-bg);
+    font-family: var(--sans);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--ink);
     text-decoration: none;
+  }
+  .site-name:hover {
+    background: var(--name-bg-hover);
+  }
+  .site-name .back {
+    font-weight: 500;
+  }
+  :global(:root[data-theme='dark']) .site-name {
+    --name-bg: #2e2740;
+    --name-bg-hover: #3a3150;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .site-name {
+      --name-bg: #2e2740;
+      --name-bg-hover: #3a3150;
+    }
   }
   nav ul {
     display: flex;

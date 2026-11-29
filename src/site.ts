@@ -5,13 +5,17 @@ export const site = {
   name: 'Saloni Samant',
   title: 'Saloni Samant, AI engineer in Sydney',
   description:
-    'AI engineer in Sydney building LLM and ML systems for financial services, with the evaluation and guardrails that make them trustworthy.',
+    'AI engineer in Sydney. Trained in electronics, I build LLM and ML systems for lending and financial services with evaluation and guardrails, so people can check what they do.',
 
-  // The one-sentence pitch at the top of the home page.
+  // The short bio at the top of the home page (2–3 sentences).
   statement:
-    'I build LLM and ML systems for financial services, and the evaluation and guardrails that make them safe to rely on.',
+    'I trained as an electronics engineer, where you measure a circuit before you trust it. I build LLM and ML systems for lending and financial services the same way: with evaluation and guardrails, so people can check what the system does.',
 
   role: 'Analyst Developer at LIXI',
+
+  // The small line under the bio on the home page.
+  // Set to '' to show "role, location" instead.
+  now: 'Now: Analyst Developer at LIXI',
   location: 'Sydney',
   workRights: 'Full work rights until February 2029. No sponsorship needed.',
 
@@ -30,9 +34,4 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/salonisamant-ai/',
     github: 'https://github.com/saloni-11',
   },
-
-  // Put your resume at public/resume.pdf. Leave out your phone number:
-  // this file is public.
-  resumePath: '/resume.pdf',
-  resumeUpdated: 'October 2026',
 };
