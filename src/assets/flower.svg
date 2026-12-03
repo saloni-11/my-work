@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
+  <style>
+    .smile {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: smile 4s ease-in-out infinite;
+    }
+    @keyframes smile {
+      0%, 10%   { stroke-dashoffset: 1; }
+      30%, 70%  { stroke-dashoffset: 0; }
+      90%, 100% { stroke-dashoffset: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .smile { animation: none; stroke-dashoffset: 0; }
+    }
+  </style>
+  <g fill="#f1f5a8" stroke="#2f6b4f" stroke-width="5" stroke-linejoin="round">
+    <g transform="rotate(15 100 100)">
+      <path d="M100 84 C74 80 68 42 79 27 C88 15 112 15 121 27 C132 42 126 80 100 84 Z" transform="rotate(0 100 100) translate(100 100) scale(0.94) translate(-100 -100)"/>
+      <path d="M100 84 C74 80 68 42 79 27 C88 15 112 15 121 27 C132 42 126 80 100 84 Z" transform="rotate(58 100 100) translate(100 100) scale(0.86) translate(-100 -100)"/>
+      <path d="M100 84 C74 80 68 42 79 27 C88 15 112 15 121 27 C132 42 126 80 100 84 Z" transform="rotate(121 100 100) translate(100 100) scale(1.0) translate(-100 -100)"/>
+      <path d="M100 84 C74 80 68 42 79 27 C88 15 112 15 121 27 C132 42 126 80 100 84 Z" transform="rotate(180 100 100) translate(100 100) scale(0.9) translate(-100 -100)"/>
+      <path d="M100 84 C74 80 68 42 79 27 C88 15 112 15 121 27 C132 42 126 80 100 84 Z" transform="rotate(239 100 100) translate(100 100) scale(0.94) translate(-100 -100)"/>
+      <path d="M100 84 C74 80 68 42 79 27 C88 15 112 15 121 27 C132 42 126 80 100 84 Z" transform="rotate(302 100 100) translate(100 100) scale(0.84) translate(-100 -100)"/>
+    </g>
+  </g>
+  <circle cx="100" cy="100" r="23" fill="#fbfbf8" stroke="#2f6b4f" stroke-width="5"/>
+  <circle cx="92" cy="96" r="2.6" fill="#2f6b4f"/>
+  <circle cx="108" cy="96" r="2.6" fill="#2f6b4f"/>
+  <path class="smile" pathLength="1" d="M91 104 Q100 113 109 104" fill="none" stroke="#2f6b4f" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
