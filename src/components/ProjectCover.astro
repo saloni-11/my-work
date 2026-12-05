@@ -1,5 +1,7 @@
 ---
-// A project's cover image, or a same-shaped placeholder if none exists yet.
+// A project's cover: the screenshot on a soft coloured mat, sitting at the
+// bottom edge like a window rising out of it. Without an image, a placeholder
+// panel takes the screenshot's place on the same mat.
 // Astro re-encodes the image to AVIF/WebP, which strips camera and location data.
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
@@ -12,45 +14,60 @@ interface Props {
 const { project, loading = 'lazy' } = Astro.props;
 const image = projectImage(project.id);
 const alt = project.data.coverAlt ?? `${project.data.title} project image`;
+// The schema only accepts hex colours, so this is safe to put in a style attribute.
+const style = project.data.tint ? `--mat: ${project.data.tint}` : undefined;
 ---
 
-{
-  image ? (
-    <div class="cover">
+<div class="mat" style={style}>
+  {
+    image ? (
       <Picture
         src={image}
         alt={alt}
         formats={['avif', 'webp']}
         widths={[800, 1600, 2400]}
-        sizes="(min-width: 54.5rem) 52rem, calc(100vw - 2.5rem)"
+        sizes="(min-width: 54.5rem) 47rem, calc(100vw - 5rem)"
         loading={loading}
         class="cover-img"
       />
-    </div>
-  ) : (
-    <div class="cover cover-placeholder" aria-hidden="true">
-      <span class="ph-title">{project.data.title}</span>
-      <span class="ph-kind">{project.data.kind}</span>
-    </div>
-  )
-}
+    ) : (
+      <div class="cover-img cover-placeholder" aria-hidden="true">
+        <span class="ph-title">{project.data.title}</span>
+        <span class="ph-kind">{project.data.kind}</span>
+      </div>
+    )
+  }
+</div>
 
 <style>
-  .cover {
-    aspect-ratio: 8 / 3;
+  .mat {
+    aspect-ratio: 16 / 7;
     border-radius: 20px;
     overflow: hidden;
-    background: var(--tint);
-    /* Screenshots often have pale backgrounds; the hairline keeps the frame visible. */
-    border: 1px solid var(--rule);
+    padding: 2.25rem 2.5rem 0;
+    background: var(--mat, var(--tint));
   }
-  .cover :global(picture) {
+  /* In dark mode the light mat would glow, so mix it mostly with the paper. */
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .mat {
+      background: color-mix(in srgb, var(--mat, var(--tint)) 20%, var(--paper));
+    }
+  }
+  :global(:root[data-theme='dark']) .mat {
+    background: color-mix(in srgb, var(--mat, var(--tint)) 20%, var(--paper));
+  }
+  .mat :global(picture) {
     display: contents;
   }
-  .cover :global(.cover-img) {
+  /* Slightly taller than the mat so the hover lift never shows a gap at the bottom. */
+  .mat :global(.cover-img) {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: calc(100% + 0.5rem);
     object-fit: cover;
+    object-position: top;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     transition: transform 0.4s ease;
   }
   .cover-placeholder {
@@ -59,6 +76,7 @@ const alt = project.data.coverAlt ?? `${project.data.title} project image`;
     justify-content: center;
     gap: 0.35rem;
     padding: 1.5rem 2rem;
+    background: var(--paper-raised);
     font-family: var(--sans);
     color: var(--ink-soft);
   }
@@ -74,8 +92,14 @@ const alt = project.data.coverAlt ?? `${project.data.title} project image`;
     font-style: italic;
   }
   @media (max-width: 40rem) {
-    .cover {
+    .mat {
       aspect-ratio: 4 / 3;
+      padding: 1.25rem 1.25rem 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mat :global(.cover-img) {
+      transition: none;
     }
   }
 </style>

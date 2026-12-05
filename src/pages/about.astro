@@ -20,7 +20,7 @@ const experience = [
     when: 'Feb 2021 – Jan 2024',
     what: 'Software Developer, DbCom Systems Software',
     where: 'Belgaum, India',
-    note: 'Started the company’s machine learning work from scratch: an anomaly detection model with per-prediction explanations for a US trade surveillance platform.',
+    note: 'Started the company’s machine learning work from scratch: an anomaly detection model with per-prediction explanations for a trade surveillance platform.',
   },
 ];
 
@@ -36,21 +36,53 @@ const education = [
     note: 'CGPA 9.81/10, First Class with Distinction.',
   },
 ];
+
+const community = [
+  {
+    when: '2024 – 2025',
+    what: 'Volunteer, Respect.Now.Always, UTS',
+    note: 'Campus engagement on consent and inclusive behaviour.',
+  },
+  {
+    when: '2025',
+    what: 'Peer Networker, UTS',
+    note: 'Led orientation tours and student onboarding support.',
+  },
+  {
+    when: '2019 – 2020',
+    what: 'Women’s Chairperson, Rotaract Club, KLS Gogte Institute of Technology',
+    note: 'Organised community outreach programs, blood donation drives and sustainability campaigns.',
+  },
+];
 ---
 
-<Base title="About" description={`About ${site.name}, AI engineer in Sydney.`}>
+<Base
+  title="About me"
+  description={`About ${site.name}: from electronics engineering to AI, with a love of puzzles and giving back.`}
+>
   <section class="wrap about">
-    <h1>About</h1>
+    <h1>A bit about me</h1>
     <div class="story">
       <p>
-        I trained as an electronics engineer, where the habit that stuck was measuring a circuit
-        before trusting it. I bring the same habit to AI systems: a model isn’t done until I know
-        how it fails and someone can check its output.
+        I’ve always liked puzzles, and engineering turned out to be full of them. I studied
+        electronics and communications in India, where I learned that nothing works until you have
+        tested it.
       </p>
       <p>
-        Today I work at LIXI, the body that maintains the data standards Australian banks, brokers
-        and lenders use to exchange loan information. I build RAG pipelines, review workflows and
-        tools around those standards.
+        My first job was at DbCom, where I started as an intern and ended up starting the company’s
+        machine learning work from scratch. I learned how to use and apply ML, while building it: an
+        anomaly detection model for a trade surveillance platform that explains each prediction.
+      </p>
+      <p>
+        That made me want to go deeper, so I moved to Sydney for a Master’s in data analytics at
+        UTS. Today I’m an Analyst Developer at LIXI, the data standards body, Australian banks,
+        brokers and lenders use to share loan information.
+      </p>
+      <p>
+        I never want to stop learning, and I like rethinking my own beliefs when the facts say I
+        should. I also like <a href="#community">giving back</a>: I have talked about consent and
+        inclusion on campus with Respect.Now.Always, and welcomed new students as a UTS Peer
+        Networker
       </p>
     </div>
 
@@ -74,6 +106,21 @@ const education = [
     <ol class="timeline">
       {
         education.map((item) => (
+          <li>
+            <span class="when">{item.when}</span>
+            <div>
+              <h3>{item.what}</h3>
+              <p>{item.note}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 id="community">Community and volunteering</h2>
+    <ol class="timeline">
+      {
+        community.map((item) => (
           <li>
             <span class="when">{item.when}</span>
             <div>

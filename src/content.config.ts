@@ -31,6 +31,14 @@ const work = defineCollection({
       // The single number shown on the home page.
       headline: z.object({ value: z.string(), label: z.string() }).optional(),
 
+      // Home page card: the question the project answers, shown above the image.
+      puzzle: z.string().max(80).optional(),
+      // Hex colour of the mat behind the cover image. Falls back to --tint.
+      tint: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{3,8}$/, 'Use a hex colour such as #e3ebe2.')
+        .optional(),
+
       metrics: z
         .array(
           z.object({

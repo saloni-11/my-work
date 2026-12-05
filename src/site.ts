@@ -7,15 +7,17 @@ export const site = {
   description:
     'AI engineer in Sydney. Trained in electronics, I build LLM and ML systems for lending and financial services with evaluation and guardrails, so people can check what they do.',
 
-  // The short bio at the top of the home page (2–3 sentences).
-  statement:
-    'I trained as an electronics engineer, where you measure a circuit before you trust it. I build LLM and ML systems for lending and financial services the same way: with evaluation and guardrails, so people can check what the system does.',
+  // The intro at the top of the home page. The phrase in introHighlight is
+  // marked with a soft highlighter; it must appear in intro exactly.
+  intro:
+    'Hi, I’m Saloni. I try to treat every problem like a puzzle: find the real issue, try a few ways in, and keep the one that wins on time, accuracy and cost. That way, the project I am working on becomes more interesting!',
+  introHighlight: 'a puzzle',
+
+  // The smaller, quieter line under the intro.
+  background:
+    'I studied electronics engineering, followed by a Master’s in IT (data analytics) and now I am an Analyst Developer at LIXI, in Sydney.',
 
   role: 'Analyst Developer at LIXI',
-
-  // The small line under the bio on the home page.
-  // Set to '' to show "role, location" instead.
-  now: 'Now: Analyst Developer at LIXI',
   location: 'Sydney',
   workRights: 'Full work rights until February 2029. No sponsorship needed.',
 

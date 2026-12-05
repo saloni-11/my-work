@@ -4,25 +4,28 @@ import ProjectCover from './ProjectCover.astro';
 
 interface Props {
   project: CollectionEntry<'work'>;
+  // Position on the home page, shown as "Puzzle 01".
+  number: number;
   eager?: boolean;
 }
-const { project, eager = false } = Astro.props;
+const { project, number, eager = false } = Astro.props;
 const p = project.data;
 const titleId = `card-${project.id}`;
 ---
 
 <a class="card" href={`/work/${project.id}`} aria-labelledby={titleId}>
+  {
+    p.puzzle && (
+      <>
+        <p class="label">Puzzle {String(number).padStart(2, '0')}</p>
+        <p class="puzzle">{p.puzzle}</p>
+      </>
+    )
+  }
   <ProjectCover project={project} loading={eager ? 'eager' : 'lazy'} />
   <div class="meta">
     <h3 id={titleId} class="title">{p.title}</h3>
-    {
-      p.headline && (
-        <p class="headline">
-          <span class="value">{p.headline.value}</span>
-          <span class="label">{p.headline.label}</span>
-        </p>
-      )
-    }
+    {p.headline && <span class="badge">{p.headline.value}</span>}
   </div>
   <p class="summary">{p.summary}</p>
 </a>
@@ -38,23 +41,39 @@ const titleId = `card-${project.id}`;
     outline: 2px solid var(--pen);
     outline-offset: 6px;
   }
+  .label {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .puzzle {
+    margin: 0 0 1.1rem;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  /* The screenshot rises out of its mat on hover. */
   .card:hover :global(.cover-img),
   .card:focus-visible :global(.cover-img) {
-    transform: scale(1.02);
+    transform: translateY(-4px);
   }
   .meta {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.25rem 2rem;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
     margin-top: 1.1rem;
   }
   .title {
-    font-family: var(--sans);
+    font-family: var(--serif);
     font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-decoration-line: underline;
     text-decoration-color: transparent;
     text-decoration-thickness: 1px;
@@ -64,28 +83,20 @@ const titleId = `card-${project.id}`;
   .card:focus-visible .title {
     text-decoration-color: currentColor;
   }
-  .headline {
-    margin: 0;
-    max-width: 24rem;
-    text-align: right;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    color: var(--ink-faint);
-  }
-  .value {
-    display: block;
-    font-size: 1.15rem;
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pen) 12%, transparent);
+    color: var(--pen);
+    font-size: 0.8rem;
     font-weight: 600;
-    color: var(--ink);
+    line-height: 1.4;
   }
   .summary {
-    margin: 0.35rem 0 0;
+    margin: 0.4rem 0 0;
+    font-size: 1.05rem;
     color: var(--ink-soft);
-  }
-  @media (max-width: 40rem) {
-    .headline {
-      text-align: left;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .card:hover :global(.cover-img),

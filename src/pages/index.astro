@@ -5,6 +5,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { site } from '../site';
 import flower from '../assets/flower.svg';
 
+// Split the intro around the highlighted phrase so it can be marked up.
+const [introBefore, introAfter] = site.intro.split(site.introHighlight);
+
 const featured = (await getCollection('work', ({ data }) => data.featured)).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -18,14 +21,16 @@ const featured = (await getCollection('work', ({ data }) => data.featured)).sort
       <h1>{site.name}</h1>
       <a class="pill" href="#contact">Get in touch</a>
     </div>
-    <p class="bio">{site.statement}</p>
-    <p class="where">{site.now || `${site.role}, ${site.location}`}</p>
+    <p class="bio">
+      {introBefore}<mark class="mark">{site.introHighlight}</mark>{introAfter}
+    </p>
+    <p class="where">{site.background}</p>
   </section>
 
   <section class="work wrap" aria-labelledby="work-heading">
-    <h2 id="work-heading">Selected work</h2>
+    <h2 id="work-heading">Puzzles I’ve worked on</h2>
     <ul class="cards">
-      {featured.map((project, i) => <li><ProjectCard project={project} eager={i === 0} /></li>)}
+      {featured.map((project, i) => <li><ProjectCard project={project} number={i + 1} eager={i === 0} /></li>)}
     </ul>
   </section>
 
@@ -117,13 +122,25 @@ const featured = (await getCollection('work', ({ data }) => data.featured)).sort
     color: var(--ink-soft);
     margin-bottom: 0.5rem;
   }
+  /* Soft highlighter in the accent colour. The tint is mixed from --pen, so it
+     follows the theme, and the text stays --ink for contrast in both modes. */
+  .mark {
+    background: color-mix(in srgb, var(--pen) 18%, transparent);
+    color: var(--ink);
+    padding: 0.05em 0.2em;
+    margin: 0 -0.05em;
+    border-radius: 0.25em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
   .where {
+    max-width: 38rem;
     font-size: 1.05rem;
     color: var(--ink-soft);
   }
 
   .work {
-    margin-top: 6rem;
+    margin-top: 4rem;
   }
   .work h2 {
     margin-bottom: 1.75rem;
@@ -133,19 +150,16 @@ const featured = (await getCollection('work', ({ data }) => data.featured)).sort
     margin: 0;
     padding: 0;
   }
-  /* A hairline and generous space between projects, so each reads as its own piece. */
+  /* Space alone separates projects; the mats already mark where each one starts. */
   .cards > li + li {
     margin-top: 4.5rem;
-    padding-top: 4.5rem;
-    border-top: 1px solid var(--rule);
   }
   @media (max-width: 40rem) {
     .work {
-      margin-top: 4rem;
+      margin-top: 3rem;
     }
     .cards > li + li {
       margin-top: 3rem;
-      padding-top: 3rem;
     }
   }
 
